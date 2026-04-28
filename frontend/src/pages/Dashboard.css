@@ -1,0 +1,144 @@
+.dashboard-page .stat-card {
+  --card-accent: var(--accent);
+}
+
+.dashboard-page .stat-card::before {
+  background: var(--card-accent);
+}
+
+.dashboard-page .page-header {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-page .page-title {
+  margin: 0;
+}
+
+@media (max-width: 1400px) {
+  .dashboard-page .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-page .grid-4 {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .dashboard-page .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .dashboard-page .mb-6 {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* Chart responsiveness */
+.dashboard-page .chart-body {
+  height: 260px;
+  display: block;
+  padding: 0.5rem 1.5rem 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .dashboard-page .chart-body { height: 200px; }
+  .dashboard-page .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .dashboard-page .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .dashboard-page .chart-body { 
+    height: 200px; 
+    padding: 0.5rem; 
+  }
+  .dashboard-page .stat-card { 
+    display: flex;
+    padding: 0.75rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+  }
+  .dashboard-page .stat-icon { 
+    width: 36px; 
+    height: 36px; 
+    font-size: 1rem; 
+    flex-shrink: 0;
+  }
+  .dashboard-page .stat-value { 
+    font-size: 1.125rem; 
+  }
+  .dashboard-page .stat-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* Table responsiveness */
+.dashboard-page .table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem;
+}
+
+.dashboard-page table {
+  min-width: 100%;
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 640px) {
+  .dashboard-page .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+  .dashboard-page .card-header h3 {
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  .dashboard-page .btn-sm {
+    width: 100%;
+    text-align: center;
+  }
+  .dashboard-page .table-wrapper {
+    margin: 0 -1rem;
+    padding: 0 1rem;
+  }
+  .dashboard-page th, 
+  .dashboard-page td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Fix horizontal scroll on mobile */
+@media (max-width: 640px) {
+  .dashboard-page {
+    overflow-x: hidden;
+    width: 100%;
+  }
+  .dashboard-page .card {
+    overflow: hidden;
+    width: 100%;
+  }
+  .dashboard-page .page-container {
+    padding: 0.75rem;
+    overflow-x: hidden;
+  }
+}
